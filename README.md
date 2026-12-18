@@ -184,5 +184,5 @@ VIX_SDE/
 
 ---
 
-<sub>Trabajo en equipo de la asignatura [nombre de la asignatura] · Grado en Matemáticas y Ciencia de Datos · Universidad Complutense de Madrid<br>
+<sub>Trabajo en equipo de la asignatura Modelos Estadísticos en Finanzas · Grado en Matemáticas y Ciencia de Datos · Universidad Complutense de Madrid<br>
 Autores: Alejandro García Arredondo, Pablo Almenar Cánovas, Jorge Xuan Zhou Ye y Noé Fuentes Pérez</sub>
