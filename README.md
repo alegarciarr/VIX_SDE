@@ -29,11 +29,11 @@ Este proyecto estudia si su evolución puede describirse con una **ecuación dif
 - **Predicción con datos nuevos** (2022-2025), que no se usaron para estimar.
 
 | | |
-|:--|:--|
-| **≈ 19** | nivel al que tiende a volver el VIX, en puntos del índice |
-| **≈ 38 sesiones** | tiempo que tarda en reducirse a la mitad la distancia esperada a ese nivel (casi dos meses) |
-| **×2,63** | lo que se multiplica la variabilidad diaria cuando el VIX se duplica, por ejemplo de 15 a 30 |
-| **−18 %** | error de predicción a 60 días frente a suponer que el VIX no cambia |
+|:--|--:|
+| Nivel al que tiende a volver el VIX, en puntos del índice | **≈ 19** |
+| Tiempo que tarda en reducirse a la mitad la distancia esperada a ese nivel (casi dos meses) | **≈ 38 sesiones** |
+| Lo que se multiplica la variabilidad diaria cuando el VIX se duplica, por ejemplo de 15 a 30 | **×2,63** |
+| Error de predicción a 60 días frente a suponer que el VIX no cambia | **−18 %** |
 
 ## Hallazgos principales
 
@@ -104,7 +104,10 @@ La conclusión práctica es que **el modelo que mejor ajusta el día a día no e
 
 - **A un día**, ningún modelo mejora apenas la predicción ingenua: el VIX de mañana se parece mucho al de hoy.
 - **A 60 días**, la tendencia a volver al equilibrio sí aporta: el error cae un 18 %.
-- **La incertidumbre.** La mejora principal de CKLS no está en el valor previsto, sino en cómo describe la incertidumbre de la predicción: obtiene la mejor puntuación de las distribuciones predictivas (log-score de 1,74 frente a 1,98 de Vasicek), y sus intervalos del 95 % contienen el 96,3 % de los valores reales ([gráfico](figures/06_residuos_fuera_muestra.png)).
+- **La incertidumbre.** La mejora principal de CKLS no está en el valor previsto, sino en cómo describe la incertidumbre de la predicción: obtiene la mejor puntuación de las distribuciones predictivas (log-score de 1,74 frente a 1,98 de Vasicek), y sus intervalos del 95 % contienen el 96,3 % de los valores reales.
+
+<p align="center"><img src="figures/07_prediccion_diaria_ckls.png" width="85%"></p>
+<p align="center"><sub>Primeros meses del periodo de validación (2022): el VIX observado se mantiene casi siempre dentro del intervalo predictivo del 95 % de CKLS</sub></p>
 
 ## Enfoque
 
@@ -160,7 +163,7 @@ VIX_SDE/
 ## Limitaciones
 
 - **Parámetros constantes.** Se supone que la dinámica del VIX es la misma en 2004 que en 2021.
-- **Movimientos extremos.** Ningún modelo recoge del todo las subidas bruscas ni cuánto duran los periodos de volatilidad alta. Los residuos sugieren añadir saltos o una volatilidad que dependa de otros factores.
+- **Movimientos extremos.** Subidas como la de marzo de 2020 las desencadenan noticias externas, como la pandemia, que ningún modelo basado solo en la historia del VIX puede anticipar. Estos modelos tienen trayectorias continuas y no pueden reproducir saltos bruscos; es probable que el exponente alto de CKLS sea en parte su forma de compensarlo, lo que también explicaría sus picos exagerados en las simulaciones. Los residuos sugieren añadir saltos o una volatilidad que dependa de otros factores.
 - **Reloj simplificado.** Se toma la misma distancia temporal entre dos cierres consecutivos, aunque haya fines de semana o festivos de por medio.
 - **Mejor modelo, no modelo verdadero.** El contraste indica qué exponente ajusta mejor dentro de CKLS, no que esta ecuación sea el proceso real del VIX.
 
